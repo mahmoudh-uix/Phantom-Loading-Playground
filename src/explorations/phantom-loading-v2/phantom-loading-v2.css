@@ -1,0 +1,447 @@
+/* Phantom Loading — Exploration V2. Loaded only by phantom-loading-v2.html. */
+
+html,
+body {
+  margin: 0;
+  background: var(--lc-surface-base);
+  color: var(--lc-text-primary);
+  font: var(--lc-font-body);
+}
+
+.plx-page {
+  --plx-highlight: color-mix(in srgb, var(--lc-text-primary) 8%, transparent);
+  --plx-sweep: color-mix(in srgb, var(--lc-text-brand) 14%, var(--plx-highlight));
+
+  box-sizing: border-box;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--spacing-6xl) var(--spacing-4xl);
+}
+
+.plx-page *,
+.plx-page *::before,
+.plx-page *::after {
+  box-sizing: border-box;
+}
+
+/* Intro and usage */
+
+.plx-intro {
+  display: grid;
+  gap: var(--spacing-lg);
+  max-width: 880px;
+}
+
+.plx-eyebrow {
+  margin: 0;
+  color: var(--lc-text-brand);
+  font: var(--lc-font-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.plx-intro h1 {
+  margin: 0;
+  font: var(--lc-font-heading-lg);
+}
+
+.plx-lede {
+  margin: 0;
+  color: var(--lc-text-secondary);
+}
+
+.plx-usage {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-xl);
+  margin: var(--spacing-lg) 0 0;
+}
+
+.plx-usage > div {
+  padding: var(--spacing-xl);
+  border: 1px solid var(--lc-border-subtle);
+  border-radius: var(--radius-ui-default);
+  background: var(--lc-surface-1);
+}
+
+.plx-usage dt {
+  margin-bottom: var(--spacing-2xs);
+  font: var(--lc-font-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.plx-usage dd {
+  margin: 0;
+  color: var(--lc-text-secondary);
+  font: var(--lc-font-small);
+}
+
+/* Controls */
+
+.plx-controls {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xl);
+  margin: var(--spacing-4xl) 0 var(--spacing-3xl);
+  padding: var(--spacing-lg) 0;
+  border-bottom: 1px solid var(--lc-border-subtle);
+  background: var(--lc-surface-base);
+}
+
+.plx-segmented {
+  display: inline-flex;
+  gap: var(--spacing-3xs);
+  padding: var(--spacing-3xs);
+  border: 1px solid var(--lc-border-default);
+  border-radius: var(--radius-ui-small);
+  background: var(--lc-surface-1);
+}
+
+.plx-segmented button {
+  padding: var(--spacing-2xs) var(--spacing-lg);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--lc-text-secondary);
+  font: var(--lc-font-small);
+  cursor: pointer;
+}
+
+.plx-segmented button[aria-pressed="true"] {
+  background: var(--lc-bg-neutral-subtle);
+  color: var(--lc-text-primary);
+}
+
+.plx-segmented button:focus-visible,
+.plx-icon-btn:focus-visible,
+.plx-check input:focus-visible {
+  outline: none;
+  box-shadow: var(--lc-shadow-control-focus);
+}
+
+.plx-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--lc-text-secondary);
+  font: var(--lc-font-small);
+  cursor: pointer;
+}
+
+/* Option frames */
+
+.plx-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+  gap: var(--spacing-5xl) var(--spacing-4xl);
+}
+
+.plx-option {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--spacing-xl);
+}
+
+.plx-option__header {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-2xs);
+}
+
+.plx-option__number {
+  color: var(--lc-text-tertiary);
+  font: var(--lc-font-unit);
+  text-transform: uppercase;
+}
+
+.plx-option__header h2 {
+  margin: 0;
+  font: var(--lc-font-heading-sm);
+}
+
+.plx-option__header p {
+  margin: 0;
+  color: var(--lc-text-secondary);
+  font: var(--lc-font-small);
+}
+
+.plx-option__header .plx-option__meta {
+  color: var(--lc-text-tertiary);
+  font: var(--lc-font-unit);
+}
+
+/* Shared listing context */
+
+.plx-listing {
+  align-self: start;
+  overflow: hidden;
+  border: 1px solid var(--lc-border-default);
+  border-radius: var(--radius-ui-large);
+  background: var(--lc-surface-1);
+}
+
+.plx-listing__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  min-height: 64px;
+  padding: var(--spacing-lg) var(--spacing-xl);
+}
+
+.plx-listing__title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.plx-listing__title h4 {
+  margin: 0;
+  font: var(--lc-font-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.plx-listing__title small {
+  color: var(--lc-text-tertiary);
+  font: var(--lc-font-small);
+}
+
+.plx-listing__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.plx-search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 160px;
+  height: 32px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--lc-border-control);
+  border-radius: var(--radius-ui-small);
+  background: var(--lc-bg-control);
+  color: var(--lc-text-placeholder);
+  font: var(--lc-font-small);
+}
+
+.plx-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px 80px 24px;
+  align-items: center;
+  gap: var(--spacing-xl);
+  min-height: 64px;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-top: 1px solid var(--lc-border-subtle);
+}
+
+.plx-row--head {
+  min-height: 36px;
+  padding-block: var(--spacing-sm);
+  background: var(--lc-surface-2);
+  color: var(--lc-text-tertiary);
+  font: var(--lc-font-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.plx-row__name {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  min-width: 0;
+}
+
+.plx-row__text {
+  display: grid;
+  gap: var(--spacing-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.plx-row[aria-hidden="true"] .plx-row__text {
+  align-content: center;
+  min-height: calc(var(--lc-font-body-line-height) + var(--spacing-xs) + var(--lc-font-small-line-height));
+}
+
+.plx-row__text strong {
+  overflow: hidden;
+  font: var(--lc-font-body);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.plx-row__text small {
+  overflow: hidden;
+  color: var(--lc-text-secondary);
+  font: var(--lc-font-small);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.plx-row time {
+  color: var(--lc-text-secondary);
+  font: var(--lc-font-small);
+}
+
+.plx-thumb {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--spacing-5xl);
+  height: var(--spacing-5xl);
+  border-radius: var(--radius-md);
+  background: var(--lc-surface-2);
+  color: var(--lc-text-secondary);
+}
+
+.plx-chip {
+  justify-self: start;
+  padding: var(--spacing-3xs) var(--spacing-sm);
+  border-radius: var(--radius-ui-pill);
+  font: var(--lc-font-micro);
+  white-space: nowrap;
+}
+
+.plx-chip--running { background: var(--lc-bg-brand-subtle); color: var(--lc-text-brand); }
+.plx-chip--completed { background: var(--lc-bg-positive-subtle); color: var(--lc-text-positive); }
+.plx-chip--failed { background: var(--lc-bg-negative-subtle); color: var(--lc-text-negative); }
+.plx-chip--scheduled { background: var(--lc-bg-neutral-subtle); color: var(--lc-text-secondary); }
+
+.plx-icon-btn {
+  display: grid;
+  place-items: center;
+  width: var(--spacing-3xl);
+  height: var(--spacing-3xl);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-ui-pill);
+  background: transparent;
+  color: var(--lc-text-secondary);
+  cursor: pointer;
+}
+
+.plx-icon-btn:hover {
+  background: var(--lc-bg-default-hover);
+}
+
+.plx-error {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--spacing-xs);
+  min-height: 268px;
+  border-top: 1px solid var(--lc-border-subtle);
+  color: var(--lc-text-negative);
+  text-align: center;
+}
+
+.plx-error strong {
+  color: var(--lc-text-primary);
+  font: var(--lc-font-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.plx-error small {
+  margin-bottom: var(--spacing-sm);
+  color: var(--lc-text-secondary);
+  font: var(--lc-font-small);
+}
+
+.plx-content {
+  animation: plx-fade-in 160ms ease-out;
+}
+
+/* Phantom shapes — sizes match the real content they stand in for */
+
+.plx-bone {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: var(--spacing-sm);
+  border-radius: var(--radius-ui-pill);
+  background-color: var(--lc-bg-neutral-subtle);
+  background-repeat: no-repeat;
+}
+
+.plx-bone--line-lg { height: var(--spacing-md); }
+.plx-bone--pill { height: var(--spacing-2xl); }
+.plx-bone--circle { width: var(--spacing-3xl); height: var(--spacing-3xl); }
+.plx-bone--block { width: var(--spacing-5xl); height: var(--spacing-5xl); border-radius: var(--radius-md); }
+
+/* 01 Static: no treatment beyond the base shape. */
+
+/* 02 Subtle shimmer · 05 Staggered · 06 Content-aware */
+.plx-opt--shimmer .plx-bone,
+.plx-opt--stagger .plx-bone,
+.plx-opt--aware .plx-bone {
+  background-image: linear-gradient(90deg, transparent 35%, var(--plx-highlight) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: plx-shimmer 1.6s ease-in-out infinite;
+}
+
+.plx-opt--stagger .plx-bone {
+  animation-duration: 1.8s;
+  animation-delay: calc(var(--plx-i, 0) * 90ms);
+  background-position: 100% 0;
+}
+
+/* 03 Gradient sweep: one light shared by every shape in the module */
+.plx-opt--sweep .plx-bone {
+  background-image: linear-gradient(110deg, transparent 40%, var(--plx-sweep) 50%, transparent 60%);
+  background-size: 300% 100%;
+  background-attachment: fixed;
+  animation: plx-sweep 2.4s linear infinite;
+}
+
+/* 04 Soft pulse */
+.plx-opt--pulse .plx-bone {
+  animation: plx-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes plx-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+@keyframes plx-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+@keyframes plx-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.4; }
+}
+
+@keyframes plx-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reduced motion: every option falls back to the static shapes of 01. */
+@media (prefers-reduced-motion: reduce) {
+  .plx-page .plx-bone,
+  .plx-page .plx-content {
+    animation: none;
+    background-image: none;
+  }
+}
+
+.plx-page.is-reduced-motion .plx-bone,
+.plx-page.is-reduced-motion .plx-content {
+  animation: none;
+  background-image: none;
+}
+
+@media (max-width: 960px) {
+  .plx-usage { grid-template-columns: 1fr; }
+  .plx-grid { grid-template-columns: 1fr; }
+}
